@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход | Python школа</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">PythonWeb School</div>
+        <nav>
+            <a href="index.html">Главная</a>
+        </nav>
+    </header>
+    <main class="login-container">
+        <h1>Вход в систему</h1>
+        <form id="login-form">
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+            </div>
+            <div>
+                <label for="password">Пароль:</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit">Войти</button>
+        </form>
+        <p id="login-error" style="color:red;"></p>
+        <p>Тестовые учётные данные:</p>
+        <ul>
+            <li>admin@admin.com / admin</li>
+            <li>user@user.com / user</li>
+        </ul>
+    </main>
+    <script src="js/auth.js"></script>
+    <script>
+        // Получаем параметр redirect из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirectUrl = urlParams.get('redirect') || 'index.html';
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            if (login(email, password)) {
+                // Переходим на сохранённый адрес или на главную
+                window.location.href = redirectUrl;
+            } else {
+                alert('Неверный email или пароль');
+            }
+        });
+    </script>
+</body>
+</html>
